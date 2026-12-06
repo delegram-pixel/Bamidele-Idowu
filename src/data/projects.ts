@@ -7,7 +7,8 @@ import type { Project } from "@/types";
  * ACCURACY RULES (PRD section 8 — these are hard requirements, not style notes)
  *
  *  - Only `published: true` projects appear on any public route.
- *  - `featured: true` additionally places a project in Selected Work.
+ *  - `featured: true` places a published project in the homepage rail.
+ *    Other published projects appear below it under More projects.
  *  - Do not fill optional narrative fields with invented outcomes, metrics,
  *    testimonials, or user counts. Leaving a field out is correct and the
  *    case study simply omits that block.
@@ -29,6 +30,78 @@ import type { Project } from "@/types";
  * ---------------------------------------------------------------------------
  */
 export const projects: Project[] = [
+  // Iventverse leads the Selected Work rail.
+  {
+    slug: "iventverse",
+    title: "Iventverse",
+    summary:
+      "An event platform for creating, publishing, and managing events with ticketing and attendee flows.",
+    description:
+      "Iventverse handles the event lifecycle end to end: organisers publish an event, attendees discover and register for it, and both sides get a clear view of what happens next.",
+    role: "Front-end Developer",
+    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
+    status: "live",
+    coverImage: "/iventverse.png",
+    coverImageAlt:
+      "Iventverse's Festival listings: two event cards showing artwork, date, venue, and organiser, under tabs for Upcoming, All, and Past.",
+    problem:
+      "Event organisers juggle separate tools for publishing an event, collecting registrations, and communicating with attendees. The handoffs between those tools are where details get lost.",
+    approach:
+      "Keep the organiser's event record as the single source of truth and derive the attendee-facing experience from it, so the two can never disagree.",
+    implementation:
+      "A Next.js front end over a typed API layer, with the event lifecycle modelled explicitly rather than as loose status strings.",
+    // outcome: "TODO: confirm current status and any verifiable outcome before publishing",
+    // nextSteps:
+    //   "TODO: confirm which improvements are planned before describing next steps",
+    // The live product.
+    liveUrl: "https://iventverse.com",
+    // gallery: [{ src: "/iventverse-2.png", alt: "…" }],
+    featured: true,
+    published: true,
+  },
+  {
+    slug: "sentinel-research",
+    title: "Sentinel Research",
+    summary:
+      "An AI-assisted workspace for documenting authorized security research and reviewing evidence.",
+    description:
+      "Sentinel Research gives researchers a record of what they have permission to investigate, what they observed, and where the evidence came from. It carries that context from the first observation through review of a potential finding.",
+    role: "Full-stack development",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Clerk"],
+    status: "in-progress",
+    coverImage: "/sentinel-research.png",
+    coverImageAlt:
+      "Sentinel Research homepage with an Open the workspace button and a research record covering context, observations, hypotheses, and human review.",
+    approach:
+      "Researchers can use AI to draft hypotheses from recorded observations. Each draft stays linked to its sources, so a reviewer can inspect the evidence and decide whether it supports a finding.",
+    implementation:
+      "The Next.js workspace uses Clerk for sign-in and Prisma with PostgreSQL to store research records, review decisions, and audit events.",
+    liveUrl: "https://sentinel-olive-tau.vercel.app/",
+    featured: false,
+    published: true,
+  },
+  {
+    slug: "alder-house",
+    title: "Alder House",
+    summary:
+      "A Hudson Valley boutique hotel website concept with interactive 3D room tours and downloadable itineraries.",
+    description:
+      "Alder House is a boutique hotel concept set in New York’s Hudson Valley. Visitors can browse photo galleries for each guest room, explore furnished bedrooms in 3D, and put together an itinerary for their chosen dates.",
+    role: "Front-end development",
+    stack: ["Next.js", "Three.js"],
+    status: "prototype",
+    coverImage: "/alder-house.png",
+    coverImageAlt:
+      "Alder House homepage with the heading ‘A slower kind of stay.’ beside a view of the Walnut Suite and a button to explore the rooms.",
+    approach:
+      "Each gallery is paired with a furnished 3D model that illustrates the bedroom layout shown in the reference images. Visitors can orbit the model or switch to views from the doorway and window.",
+    implementation:
+      "The static site is built with Next.js and uses Three.js for the room tours. The date planner runs entirely in the browser.",
+    outcome: "Visitors can download an itinerary for trip planning only.",
+    liveUrl: "https://alder-beta.vercel.app/",
+    featured: false,
+    published: true,
+  },
   {
     slug: "case-vault",
     title: "Case Vault",
@@ -41,7 +114,7 @@ export const projects: Project[] = [
     status: "pre-launch",
     coverImage: "/case-vault.png",
     coverImageAlt:
-      "Case Vault's landing page, headed 'The case file, finally out of the filing cabinet.', with a case-number search field reading 'LD/2451/2026' beneath it and buttons to find a court or create an account.",
+      "Case Vault's landing page, headed 'The case file, finally out of the filing cabinet.', with a case-number search field, the sample number LD/2451/2026, and buttons to find a court or create an account.",
     problem:
       "A registry kept on paper holds every case in exactly one place. The file moves only when somebody carries it, can be read by one person at a time, and cannot be searched at all — so a question as simple as what happened in a matter begins with finding the file.",
     approach:
@@ -57,8 +130,6 @@ export const projects: Project[] = [
      * never had. It is deliberately not repeated anywhere in this data,
      * including in `coverImageAlt` — alt text describes the picture, but
      * quoting an overclaim into it would launder the claim into the page.
-     * The "demonstration system" footer IS quoted, in the gallery, because
-     * that one is the screen being honest about its own limits.
      */
     outcome:
       "Pre-launch. The system is built and deployed as a working demonstration; no court is running on it yet.",
@@ -66,33 +137,6 @@ export const projects: Project[] = [
     // screenshot or supplied detail says what comes next, and the accuracy
     // rules prefer a shorter case study to a padded one.
     liveUrl: "https://case-vault-v2.vercel.app/",
-    /**
-     * Ordered along the product's own path: the public route in — find a court,
-     * then create the account — and then the staff modules the account opens,
-     * in the order the sidebar presents them.
-     */
-    gallery: [
-      {
-        src: "/case-vault-court-finder.png",
-        alt: "The Court Finder, headed 'Four quick steps — choose a court type, pick a state, then search a case or browse branches near you. No account needed.', showing step 1 of 4: Magistrate, High, Customary and Sharia Courts tagged 'State', and Federal High Court and Court of Appeal tagged 'Federal'.",
-      },
-      {
-        src: "/case-vault-register.png",
-        alt: "The account creation screen, headed 'Create your account', with a role choice between Court Clerk and Attorney and a note that judge and admin accounts are provisioned by an administrator, above full-name, email and password fields. The left panel reads 'Justice delayed by paperwork is justice denied. Case Vault keeps the registry moving.', and the footer labels the product a demonstration system.",
-      },
-      {
-        src: "/case-vault-registry.png",
-        alt: "The Case Registry dashboard, whose sidebar separates Registry functions from Modules — hearings, documents, dockets, parties — above four counters for total cases, open, pending and upcoming hearings. Beneath sit a searchable case table showing case number, title, court, status and filing date, and a panel of upcoming hearings.",
-      },
-      {
-        src: "/case-vault-hearings.png",
-        alt: "The Hearing Scheduler, headed 'Plan and track every sitting, with automatic conflict detection.', with counters for scheduled, this week, completed and adjourned sittings above a calendar that groups each date's sittings by time, court and case.",
-      },
-      {
-        src: "/case-vault-documents.png",
-        alt: "The Document Vault, headed 'Every pleading, exhibit and order — stored securely off-site.', with counters for documents, categories, storage used and encryption at rest, above a grid of uploaded pleadings and exhibits each showing its case number, size and date.",
-      },
-    ],
     featured: true,
     published: true,
   },
@@ -156,34 +200,6 @@ export const projects: Project[] = [
         alt: "The ask-a-counselor form, with a topic select and short title both set to 'Something else', above a message field containing a sample question and a request to reply in clear Nigerian English.",
       },
     ],
-    featured: true,
-    published: true,
-  },
-  {
-    slug: "iventverse",
-    title: "Iventverse",
-    summary:
-      "An event platform for creating, publishing, and managing events with ticketing and attendee flows.",
-    description:
-      "Iventverse handles the event lifecycle end to end: organisers publish an event, attendees discover and register for it, and both sides get a clear view of what happens next.",
-    role: "Front-end Developer",
-    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
-    status: "live",
-    coverImage: "/iventverse.png",
-    coverImageAlt:
-      "Iventverse's Festival listings: two event cards showing artwork, date, venue, and organiser, under tabs for Upcoming, All, and Past.",
-    problem:
-      "Event organisers juggle separate tools for publishing an event, collecting registrations, and communicating with attendees. The handoffs between those tools are where details get lost.",
-    approach:
-      "Keep the organiser's event record as the single source of truth and derive the attendee-facing experience from it, so the two can never disagree.",
-    implementation:
-      "A Next.js front end over a typed API layer, with the event lifecycle modelled explicitly rather than as loose status strings.",
-    // outcome: "TODO: confirm current status and any verifiable outcome before publishing",
-    // nextSteps:
-    //   "TODO: confirm which improvements are planned before describing next steps",
-    // The live product.
-    liveUrl: "https://iventverse.com",
-    // gallery: [{ src: "/iventverse-2.png", alt: "…" }],
     featured: true,
     published: true,
   },
@@ -285,7 +301,7 @@ export const projects: Project[] = [
   },
 ];
 
-/** Projects safe to render publicly, newest-first ordering defined by the array. */
+/** Projects safe to render publicly, in the order defined by the array. */
 export function getPublishedProjects(): Project[] {
   return projects.filter((project) => project.published);
 }

@@ -1,9 +1,14 @@
+import { ArrowUpRight } from "lucide-react";
+
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProjectRail } from "@/components/projects/ProjectRail";
 import { ProjectSpread } from "@/components/projects/ProjectSpread";
 import { Section, SectionHeading } from "@/components/ui/Section";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { SECTION_IDS } from "@/data/nav";
-import { getFeaturedProjects } from "@/data/projects";
+import { getFeaturedProjects, getPublishedProjects } from "@/data/projects";
+import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 
 /**
  * Selected Work (PRD section 7.3, design-brief sections 8 and 9).
@@ -19,11 +24,10 @@ import { getFeaturedProjects } from "@/data/projects";
  * state in one place rather than duplicating an observer here.
  */
 export function SelectedWork() {
-  const projects = getFeaturedProjects();
+  const featuredProjects = getFeaturedProjects();
+  const moreProjects = getPublishedProjects().filter((project) => !project.featured);
 
-  if (projects.length === 0) {
-    // Guarded rather than assumed: the content validator errors on an empty
-    // set, so this branch should be unreachable in a built site.
+  if (featuredProjects.length === 0 && moreProjects.length === 0) {
     return null;
   }
 
@@ -39,23 +43,58 @@ export function SelectedWork() {
         </Reveal>
       </div>
 
-      {/* The rail is wider than the text column on purpose: the horizontal
-          presentation reads better with the next project visible at the edge. */}
-      <div className="container-page mt-14 lg:mt-20">
-        <ProjectRail
-          itemCount={projects.length}
-          labels={projects.map((project) => project.title)}
-        >
-          {projects.map((project, index) => (
-            <ProjectSpread
-              key={project.slug}
-              project={project}
-              index={index}
-              total={projects.length}
-            />
-          ))}
-        </ProjectRail>
-      </div>
+      {featuredProjects.length > 0 ? (
+        <div className="container-page mt-14 lg:mt-20">
+          <ProjectRail
+            itemCount={featuredProjects.length}
+            labels={featuredProjects.map((project) => project.title)}
+          >
+            {featuredProjects.map((project, index) => (
+              <ProjectSpread
+                key={project.slug}
+                project={project}
+                index={index}
+                total={featuredProjects.length}
+              />
+            ))}
+          </ProjectRail>
+        </div>
+      ) : null}
+
+      {moreProjects.length > 0 ? (
+        <div className="container-page mt-14 lg:mt-20">
+          <h3 className="text-ink text-2xl sm:text-3xl">More projects</h3>
+          <ul className="divide-line border-line mt-6 divide-y border-y">
+            {moreProjects.map((project) => (
+              <li key={project.slug}>
+                <TrackedLink
+                  href={`/work/${project.slug}`}
+                  event={ANALYTICS_EVENTS.projectOpen}
+                  eventProps={{ slug: project.slug, source: "work" }}
+                  aria-labelledby={`more-project-${project.slug}`}
+                  className="group flex items-center justify-between gap-4 py-5 sm:gap-8"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span
+                        id={`more-project-${project.slug}`}
+                        className="font-display text-ink decoration-line-strong group-hover:decoration-ink text-2xl underline underline-offset-4"
+                      >
+                        {project.title}
+                      </span>
+                      <StatusBadge status={project.status} />
+                    </div>
+                    <p className="text-ink-muted mt-2 max-w-2xl text-base leading-relaxed">
+                      {project.summary}
+                    </p>
+                  </div>
+                  <ArrowUpRight aria-hidden="true" className="text-ink size-5 shrink-0" />
+                </TrackedLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </Section>
   );
 }
