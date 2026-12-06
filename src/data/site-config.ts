@@ -29,8 +29,7 @@ export const siteConfig: SiteConfig = {
   },
 
   contactEmail: "bamideleaug2002@gmail.com",
-  // Optional. Leave undefined to hide the WhatsApp link everywhere.
-  whatsappUrl: undefined,
+  whatsappUrl: "https://wa.me/2348077382828",
   // Optional. Leave undefined to hide the booking link everywhere.
   bookingUrl: undefined,
 

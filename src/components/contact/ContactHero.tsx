@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Mail, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 
 import { TrackedLink } from "@/components/analytics/TrackedLink";
@@ -6,8 +6,8 @@ import { TalkCardArt } from "@/components/contact/TalkCardArt";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { siteConfig } from "@/data/site-config";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
-import { isSafeExternalUrl, mailtoUrl } from "@/lib/utils/url";
 import { isUnresolved } from "@/lib/utils/placeholder";
+import { isSafeExternalUrl, mailtoUrl, whatsappUrl } from "@/lib/utils/url";
 
 /**
  * The "Let's talk" splash.
@@ -26,6 +26,7 @@ export function ContactHero() {
   const { contactEmail, socialLinks, timeZone, locationLabel, name } = siteConfig;
 
   const hasEmail = !isUnresolved(contactEmail) && contactEmail.includes("@");
+  const waUrl = whatsappUrl(siteConfig.whatsappUrl);
   const safeSocialLinks = socialLinks.filter((link) => isSafeExternalUrl(link.url));
 
   // One class for every social link so the row cannot drift out of alignment
@@ -101,6 +102,20 @@ export function ContactHero() {
                   >
                     {contactEmail}
                   </TrackedLink>
+                ) : null}
+                {waUrl ? (
+                  <div className="mt-4">
+                    <TrackedLink
+                      href={waUrl}
+                      event={ANALYTICS_EVENTS.whatsappClick}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={pillClassName}
+                    >
+                      <MessageCircle aria-hidden="true" className="size-4" />
+                      Message on WhatsApp
+                    </TrackedLink>
+                  </div>
                 ) : null}
               </div>
 

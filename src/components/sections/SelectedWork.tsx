@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { Reveal } from "@/components/motion/Reveal";
+import { ProjectArt } from "@/components/projects/ProjectArt";
 import { ProjectRail } from "@/components/projects/ProjectRail";
 import { ProjectSpread } from "@/components/projects/ProjectSpread";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -38,7 +39,7 @@ export function SelectedWork() {
           <SectionHeading
             eyebrow="Selected work"
             title="Things I have built"
-            description="A few projects, with the problem each one solved and what I actually did. Screenshots are added once they are approved for public use."
+            description="A few projects, with the problem each one solved and what I actually did."
           />
         </Reveal>
       </div>
@@ -72,23 +73,35 @@ export function SelectedWork() {
                   event={ANALYTICS_EVENTS.projectOpen}
                   eventProps={{ slug: project.slug, source: "work" }}
                   aria-labelledby={`more-project-${project.slug}`}
-                  className="group flex items-center justify-between gap-4 py-5 sm:gap-8"
+                  className="group flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:gap-6"
                 >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span
-                        id={`more-project-${project.slug}`}
-                        className="font-display text-ink decoration-line-strong group-hover:decoration-ink text-2xl underline underline-offset-4"
-                      >
-                        {project.title}
-                      </span>
-                      <StatusBadge status={project.status} />
+                  {project.coverImage ? (
+                    <ProjectArt
+                      project={project}
+                      className="rounded-plate border-line aspect-video shrink-0 border sm:w-44 lg:w-52"
+                      sizes="(min-width: 1024px) 13rem, (min-width: 640px) 11rem, 100vw"
+                    />
+                  ) : null}
+                  <div className="flex flex-1 items-center justify-between gap-4 sm:gap-8">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span
+                          id={`more-project-${project.slug}`}
+                          className="font-display text-ink decoration-line-strong group-hover:decoration-ink text-2xl underline underline-offset-4"
+                        >
+                          {project.title}
+                        </span>
+                        <StatusBadge status={project.status} />
+                      </div>
+                      <p className="text-ink-muted mt-2 max-w-2xl text-base leading-relaxed">
+                        {project.summary}
+                      </p>
                     </div>
-                    <p className="text-ink-muted mt-2 max-w-2xl text-base leading-relaxed">
-                      {project.summary}
-                    </p>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="text-ink size-5 shrink-0"
+                    />
                   </div>
-                  <ArrowUpRight aria-hidden="true" className="text-ink size-5 shrink-0" />
                 </TrackedLink>
               </li>
             ))}

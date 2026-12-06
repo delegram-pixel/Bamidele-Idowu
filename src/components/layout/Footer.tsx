@@ -1,8 +1,12 @@
+import { MessageCircle } from "lucide-react";
+
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { AvailabilityIndicator } from "@/components/ui/AvailabilityIndicator";
 import { Rule } from "@/components/ui/Rule";
 import { SECTION_IDS } from "@/data/nav";
 import { siteConfig } from "@/data/site-config";
-import { isSafeExternalUrl, mailtoUrl } from "@/lib/utils/url";
+import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
+import { isSafeExternalUrl, mailtoUrl, whatsappUrl } from "@/lib/utils/url";
 
 /**
  * Site footer (PRD section 7.8, app-flow section 11).
@@ -22,6 +26,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   const { socialLinks, contactEmail, locationLabel, availability, name } = siteConfig;
 
+  const waUrl = whatsappUrl(siteConfig.whatsappUrl);
   const safeSocialLinks = socialLinks.filter((link) => isSafeExternalUrl(link.url));
 
   // Inverted-section link treatment, declared once so the columns cannot drift.
@@ -33,17 +38,31 @@ export function Footer() {
       <div className="container-page py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <p className="font-display text-2xl text-invert-ink">{name}</p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-invert-ink-muted">
+            <p className="font-display text-invert-ink text-2xl">{name}</p>
+            <p className="text-invert-ink-muted mt-3 max-w-sm text-sm leading-relaxed">
               {siteConfig.headline}
             </p>
 
-            <a
-              href={mailtoUrl(contactEmail, "Project enquiry")}
-              className="mt-5 inline-block font-mono text-sm text-invert-ink underline underline-offset-4 decoration-invert-line hover:decoration-invert-ink"
-            >
-              {contactEmail}
-            </a>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a
+                href={mailtoUrl(contactEmail, "Project enquiry")}
+                className="text-invert-ink decoration-invert-line hover:decoration-invert-ink font-mono text-sm underline underline-offset-4"
+              >
+                {contactEmail}
+              </a>
+              {waUrl ? (
+                <TrackedLink
+                  href={waUrl}
+                  event={ANALYTICS_EVENTS.whatsappClick}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-invert-ink decoration-invert-line hover:decoration-invert-ink inline-flex items-center gap-1.5 text-sm underline underline-offset-4"
+                >
+                  <MessageCircle aria-hidden="true" className="size-4" />
+                  Message on WhatsApp
+                </TrackedLink>
+              ) : null}
+            </div>
           </div>
 
           <div>
@@ -69,7 +88,7 @@ export function Footer() {
           <div className="flex flex-col gap-6">
             <div>
               <h2 className="label-meta text-invert-ink-muted">Based in</h2>
-              <p className="mt-4 text-sm text-invert-ink">{locationLabel}</p>
+              <p className="text-invert-ink mt-4 text-sm">{locationLabel}</p>
             </div>
 
             <div>

@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { TrackedLink } from "@/components/analytics/TrackedLink";
-import { FallbackArt } from "@/components/projects/FallbackArt";
+import { ProjectArt } from "@/components/projects/ProjectArt";
 import { ProjectMetadata } from "@/components/projects/ProjectMetadata";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
@@ -29,15 +29,6 @@ interface ProjectSpreadProps {
  * `overflow-x` scroller, which computes `overflow-y` to `auto`, so the shadow
  * would be clipped vertically and could produce a scrollbar inside the rail.
  * The hairline alone is enough to separate the plate from the canvas.
- *
- * The art on the landing page is generated, not the project's real screenshot.
- * The screenshots come from products with their own colour systems, and at this
- * size against the claret/blush canvas they read as foreign objects pasted into
- * the page rather than as part of it. The duotone plates hold the composition,
- * and the genuine screenshot appears on the case study itself, where it is the
- * subject rather than decoration. This is a deliberate split: swapping
- * `FallbackArt` back to `ProjectArt` here would put the raw screenshots back on
- * the homepage.
  */
 export function ProjectSpread({ project, index, total }: ProjectSpreadProps) {
   const isReversed = index % 2 === 1;
@@ -53,31 +44,32 @@ export function ProjectSpread({ project, index, total }: ProjectSpreadProps) {
     >
       <article className="grid h-full gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className={cn("lg:col-span-7", isReversed && "lg:order-2")}>
-          <FallbackArt
-            seed={project.slug}
-            label={project.title}
-            className="aspect-16/11 rounded-plate border border-line-strong"
+          <ProjectArt
+            project={project}
+            className="rounded-plate border-line-strong aspect-video border"
           />
         </div>
 
         <div className={cn("lg:col-span-5", isReversed && "lg:order-1")}>
           <div className="flex items-center gap-4">
-            <span className="label-meta shrink-0 text-ink">
+            <span className="label-meta text-ink shrink-0">
               {String(index + 1).padStart(2, "0")}
               <span aria-hidden="true" className="text-ink-muted">
                 {" / "}
                 {String(total).padStart(2, "0")}
               </span>
             </span>
-            <span aria-hidden="true" className="h-px flex-1 bg-line" />
+            <span aria-hidden="true" className="bg-line h-px flex-1" />
             <StatusBadge status={project.status} />
           </div>
 
-          <h3 className="mt-6 text-3xl leading-[1.05] text-ink sm:text-4xl">
+          <h3 className="text-ink mt-6 text-3xl leading-[1.05] sm:text-4xl">
             {project.title}
           </h3>
 
-          <p className="mt-4 text-base leading-relaxed text-ink-muted">{project.summary}</p>
+          <p className="text-ink-muted mt-4 text-base leading-relaxed">
+            {project.summary}
+          </p>
 
           <div className="mt-8">
             <ProjectMetadata project={project} />
@@ -87,12 +79,12 @@ export function ProjectSpread({ project, index, total }: ProjectSpreadProps) {
             href={`/work/${project.slug}`}
             event={ANALYTICS_EVENTS.projectOpen}
             eventProps={{ slug: project.slug, source: "work" }}
-            className="group/link label-meta mt-8 inline-flex items-center gap-2 border-b border-line-strong pb-1 text-ink transition-colors duration-fast hover:border-ink"
+            className="group/link label-meta border-line-strong text-ink duration-fast hover:border-ink mt-8 inline-flex items-center gap-2 border-b pb-1 transition-colors"
           >
             View case study
             <ArrowUpRight
               aria-hidden="true"
-              className="size-4 transition-transform duration-fast group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+              className="duration-fast size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
             />
           </TrackedLink>
         </div>
